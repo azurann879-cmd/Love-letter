@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#421d2c">
+  <title>Love Letter — Сэтгэлээсээ захиа</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+  
+    <a class="brand" href="#" aria-label="Love Letter нүүр хуудас">
+      <span class="brand-icon">♡</span><span>Love Letter</span>
+    </a>
+    <nav>
+      <a href="#how">Заавар</a>
+      <a href="#create">Захиа үүсгэх</a>
+    </nav>
+    <a class="nav-cta" href="#create">Эхлэх</a>
+  </header>
+<a href="puzzle.html">🧩 Тоглоом тоглох</a>
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">ТАНЫ СЭТГЭЛИЙГ ИЛЭРХИЙЛЭХ НЬ</p>
+        <h1>Сэтгэлээсээ<br><em>захиагаа</em><br>илэрхийл.</h1>
+        <p class="intro">Хайртай хүндээ захиа, урилга эсвэл дурсамжтай мэндчилгээ бүтээгээрэй.</p>
+        <div class="hero-actions">
+          <a class="primary-btn" href="#create">Захиа бүтээх <span>→</span></a>
+          <a class="secondary-btn" href="#how">Хэрхэн хийх вэ?</a>
+        </div>
+        <p class="small-note">♡ Дурсамж бүрт зориулсан жижигхэн бэлэг</p>
+      </div>
+      <div class="hero-art" aria-label="Захиа, дугтуй болон цэцгийн чимэглэл">
+        <div class="back-card"><span>Чамд зориулсан<br>захиа</span><b>♡</b></div>
+        <div class="envelope">
+          <div class="envelope-flap"></div>
+          <div class="seal">♥</div>
+        </div>
+        <div class="flower flower-one">🌸</div>
+        <div class="flower flower-two">🌷</div>
+        <div class="sparkle">✦</div>
+      </div>
+    </section>
+
+    <section class="how section" id="how">
+      <div class="section-heading">
+        <p class="eyebrow">ГУРВАН ЭНГИЙН АЛХАМ</p>
+        <h2>Дурсамжаа бэлэг болгоё</h2>
+      </div>
+      <div class="steps">
+        <article class="step"><span>01</span><h3>Захиагаа бич</h3><p>Хэнд зориулж байгаагаа бичээд сэтгэлийн үгээ оруулаарай.</p></article>
+        <article class="step"><span>02</span><h3>QR код үүсгэ</h3><p>Захианыхаа тусгай холбоос болон QR кодыг аваарай.</p></article>
+        <article class="step"><span>03</span><h3>Хуваалц</h3><p>Холбоос эсвэл QR кодоо хайртай хүндээ илгээгээрэй.</p></article>
+      </div>
+    </section>
+
+    <section class="creator section" id="create">
+      <div class="section-heading">
+        <p class="eyebrow">ТАНЫ ЭЭЛЖ</p>
+        <h2>Өөрийн захиагаа бүтээгээрэй</h2>
+        <p>Доорх хэсгийг бөглөөд урьдчилан хараарай.</p>
+      </div>
+
+      <div class="workspace">
+        <form id="letterForm" class="form-card">
+          <label for="kind">Захианы төрөл</label>
+          <select id="kind">
+            <option value="Хайрын захиа">Хайрын захиа</option>
+            <option value="Урилга">Урилга</option>
+            <option value="Талархлын захиа">Талархлын захиа</option>
+            <option value="Дурсамж">Дурсамж</option>
+          </select>
+
+          <label for="toName">Хэнд зориулсан бэ?</label>
+          <input id="toName" maxlength="45" placeholder="Жишээ: Хайртдаа" required>
+
+          <label for="fromName">Хэнээс?</label>
+          <input id="fromName" maxlength="45" placeholder="Өөрийн нэр">
+
+          <label for="message">Захианы үг</label>
+          <textarea id="message" maxlength="1200" rows="7" placeholder="Сэтгэлийн үгээ энд бичээрэй..." required></textarea>
+          <div class="form-bottom">
+            <label for="theme">Загварын өнгө</label>
+            <select id="theme">
+              <option value="rose">Ягаан сарнай</option>
+              <option value="wine">Дарсны хүрэн</option>
+              <option value="cream">Цөцгий цагаан</option>
+            </select>
+          </div>
+          <button class="primary-btn full" type="submit">Захиагаа харах <span>♡</span></button>
+          <p class="form-hint">Зөвлөгөө: Захианы холбоос дотор бичсэн текст тань багтах тул хувийн нууц мэдээлэл бүү оруулаарай.</p>
+        </form>
+
+        <div class="preview-column">
+          <article id="letterPreview" class="letter-preview theme-rose">
+            <div class="preview-top">LOVE LETTER <span>♡</span></div>
+            <div class="preview-content">
+              <p class="preview-kind" id="previewKind">Хайрын захиа</p>
+              <h3>Хайртдаа</h3>
+              <div class="preview-message">Таны сэтгэлийн үг энд харагдана...</div>
+              <p class="preview-from">Хайраар, <span>♡</span></p>
+            </div>
+            <div class="preview-bottom">MADE WITH LOVE</div>
+          </article>
+          <div class="share-panel" id="sharePanel" hidden>
+            <h3>Таны захиа бэлэн боллоо!</h3>
+            <p>Энэ холбоосыг илгээхэд нөгөө хүн захиаг нээж уншина.</p>
+            <div class="link-row">
+              <input id="shareLink" readonly aria-label="Захианы холбоос">
+              <button id="copyLink" class="secondary-btn" type="button">Хуулах</button>
+            </div>
+            <div class="qr-wrap">
+              <div id="qrcode" aria-label="Захианы QR код"></div>
+              <p>Утасны камераар QR кодыг уншуулна уу.</p>
+            </div>
+            <button id="downloadQr" class="secondary-btn full" type="button">QR код татах</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><span>♡ Love Letter</span><p>Сэтгэлээсээ бүтээв · 2026</p></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
