@@ -1,0 +1,83 @@
+// QR-аар захианы холбоос нээхэд: эхлэх товч -> дуу -> эвлүүлэг -> захиа
+(function () {
+  if (!location.hash.startsWith("#letter=")) return;
+
+  const GIF = "love.gif";
+  const MUSIC = "music.mp3";
+  const N = 3;
+
+  const music = new Audio(MUSIC);
+  music.loop = true;
+
+  const style = document.createElement("style");
+  style.textContent = `
+    #gate { position:fixed; inset:0; z-index:99999; overflow:auto; display:flex; flex-direction:column;
+      align-items:center; justify-content:center; gap:16px; padding:16px; box-sizing:border-box;
+      background:#fbe9ee; color:#5a1a2e; text-align:center; font-family:sans-serif; }
+    #gate-board { --size:min(90vw, 360px); width:var(--size); height:var(--size);
+      display:grid; grid-template-columns:repeat(3,1fr); gap:2px; }
+    #gate-board button { border:0; padding:0; background-color:#fff;
+      background-size:var(--size) var(--size); cursor:pointer; }
+    #gate-board button.selected { outline:4px solid #5a1a2e; outline-offset:-4px; }
+    #gate-start { padding:14px 28px; border:0; border-radius:14px; background:#5a1a2e;
+      color:#fff; font-size:18px; cursor:pointer; }
+  `;
+  document.head.appendChild(style);
+
+  const gate = document.createElement("div");
+  gate.id = "gate";
+  gate.innerHTML = `<h2>Чамд захиа ирлээ ♡</h2><button id="gate-start">Нээх</button>`;
+  document.body.appendChild(gate);
+
+  // Утас дуу автоматаар тоглуулдаггүй тул эхний даралтаар асаана
+  gate.querySelector("#gate-start").onclick = () => {
+    music.play().catch(() => {});
+    startPuzzle();
+  };
+
+  function startPuzzle() {
+    gate.innerHTML = `<h2>Эвлүүлбэл захиа нээгдэнэ ♡</h2>
+      <p>Хоёр хэсэг дээр дарааллан дарж байрыг нь соль.</p>
+      <div id="gate-board"></div>`;
+    const board = gate.querySelector("#gate-board");
+    const order = [...Array(N * N).keys()];
+    const isSolved = () => order.every((p, i) => p === i);
+    let selected = null, done = false;
+
+    do {
+      for (let i = order.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [order[i], order[j]] = [order[j], order[i]];
+      }
+    } while (isSolved());
+
+    function draw() {
+      board.innerHTML = "";
+      order.forEach((piece, i) => {
+        const tile = document.createElement("button");
+        if (i === selected) tile.className = "selected";
+        tile.style.backgroundImage = `url("${GIF}")`;
+        tile.style.backgroundPosition =
+          `${(piece % N) * 100 / (N - 1)}% ${Math.floor(piece / N) * 100 / (N - 1)}%`;
+        tile.onclick = () => pick(i);
+        board.appendChild(tile);
+      });
+    }
+
+    function pick(i) {
+      if (done) return;
+      if (selected === null) {
+        selected = i;
+      } else {
+        [order[selected], order[i]] = [order[i], order[selected]];
+        selected = null;
+      }
+      draw();
+      if (isSolved()) {
+        done = true;
+        setTimeout(() => gate.remove(), 1200); // дуу үргэлжлэн тоглоно
+      }
+    }
+    draw();
+  }
+})();
