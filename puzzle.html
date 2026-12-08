@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GIF эвлүүлэг</title>
+<style>
+  body { margin:0; padding:16px; font-family:sans-serif; text-align:center; background:#fbe9ee; color:#5a1a2e; }
+  #board { --size:min(90vw, 360px); width:var(--size); height:var(--size); margin:16px auto; display:grid; grid-template-columns:repeat(3,1fr); gap:2px; }
+  .tile { border:0; padding:0; cursor:pointer; background-size:var(--size) var(--size); background-color:#e7b8c6; }
+  .tile.selected { outline:4px solid #5a1a2e; outline-offset:-4px; }
+  .btn { padding:12px 20px; border:0; border-radius:12px; background:#5a1a2e; color:#fff; font-size:16px; cursor:pointer; }
+  a { color:#5a1a2e; }
+</style>
+</head>
+<body>
+  <h2>Зургийг эвлүүлээрэй ♡</h2>
+  <p>Хоёр хэсэг дээр дарааллан дарж байрыг нь соль.</p>
+  <div id="board"></div>
+  <p id="message" aria-live="polite"></p>
+  <button class="btn" id="restart">Дахин холих</button>
+  <p><a href="index.html">Захиа руу буцах</a></p>
+
+<script>
+  const GIF = "love.gif"; // GIF файлын нэр
+  const N = 3;
+  const board = document.getElementById("board");
+  const message = document.getElementById("message");
+  let order = [], selected = null, solved = false;
+
+  const isSolved = () => order.every((piece, i) => piece === i);
+
+  function shuffle() {
+    order = [...Array(N * N).keys()];
+    do {
+      for (let i = order.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [order[i], order[j]] = [order[j], order[i]];
+      }
+    } while (isSolved());
+    selected = null;
+    solved = false;
+    message.textContent = "";
+    draw();
+  }
+
+  function draw() {
+    board.innerHTML = "";
+    order.forEach((piece, i) => {
+      const tile = document.createElement("button");
+      tile.className = "tile" + (i === selected ? " selected" : "");
+      tile.style.backgroundImage = `url("${GIF}")`;
+      tile.style.backgroundPosition =
+        `${(piece % N) * 100 / (N - 1)}% ${Math.floor(piece / N) * 100 / (N - 1)}%`;
+      tile.onclick = () => pick(i);
+      board.appendChild(tile);
+    });
+  }
+
+  function pick(i) {
+    if (solved) return;
+    if (selected === null) {
+      selected = i;
+    } else {
+      [order[selected], order[i]] = [order[i], order[selected]];
+      selected = null;
+      if (isSolved()) {
+        solved = true;
+        message.textContent = "Баяр хүргэе, чи эвлүүллээ! ♡";
+      }
+    }
+    draw();
+  }
+
+  document.getElementById("restart").onclick = shuffle;
+  shuffle();
+</script>
+</body>
+</html>
